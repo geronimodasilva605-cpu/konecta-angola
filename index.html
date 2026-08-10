@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KONECTA Angola — encontre oportunidades, compre, venda, trabalhe, aprenda e conecte-se.">
+  <title>KONECTA Angola — Onde Angola encontra oportunidades</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio"><span>K</span>ONECTA <small>ANGOLA</small></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+      <nav id="mainNav">
+        <a href="#inicio">Início</a>
+        <a href="#oportunidades">Oportunidades</a>
+        <a href="#marketplace">Comprar e Vender</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#aprender">Aprender</a>
+        <a href="#comunidade">Comunidade</a>
+        <button class="btn btn-outline" onclick="openModal('loginModal')">Entrar</button>
+        <button class="btn btn-primary" onclick="openModal('signupModal')">Criar conta</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">🇦🇴 Feito para começar em Angola</div>
+          <h1>Encontre. <span>Conecte-se.</span> Cresça.</h1>
+          <p class="hero-text">Um só lugar para encontrar oportunidades, comprar e vender, contratar profissionais, aprender e fazer novos contactos.</p>
+          <div class="search-box">
+            <input id="globalSearch" type="search" placeholder="O que você está procurando?">
+            <select id="location">
+              <option value="">Toda Angola</option>
+              <option>Luanda</option><option>Benguela</option><option>Huíla</option>
+              <option>Huambo</option><option>Cabinda</option><option>Namibe</option>
+              <option>Bié</option><option>Uíge</option><option>Zaire</option>
+            </select>
+            <button class="btn btn-primary" onclick="searchSite()">Pesquisar</button>
+          </div>
+          <div class="quick-links">
+            <a href="#oportunidades">💼 Empregos</a>
+            <a href="#marketplace">🛒 Produtos</a>
+            <a href="#servicos">🧑‍🔧 Profissionais</a>
+            <a href="#aprender">🎓 Cursos</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-top"><span>Atividade na comunidade</span><span class="live">● Online</span></div>
+          <div class="mini-stat"><strong>1.000+</strong><span>oportunidades</span></div>
+          <div class="mini-stat"><strong>500+</strong><span>serviços</span></div>
+          <div class="mini-stat"><strong>300+</strong><span>anúncios</span></div>
+          <div class="network">
+            <div>👩🏾‍💼</div><div>👨🏾‍🔧</div><div>👨🏾‍🎓</div><div>👩🏾‍🍳</div><div>👨🏾‍💻</div>
+          </div>
+          <p>Uma comunidade para pessoas, profissionais e negócios.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="oportunidades">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">OPORTUNIDADES</span><h2>O que você procura hoje?</h2></div>
+          <button class="btn btn-primary" onclick="openModal('postModal')">+ Publicar gratuitamente</button>
+        </div>
+        <div class="cards">
+          <article class="card opportunity"><div class="icon">💼</div><h3>Empregos</h3><p>Encontre vagas e oportunidades de trabalho.</p><a href="#" onclick="filterDemo('Empregos');return false">Ver oportunidades →</a></article>
+          <article class="card opportunity"><div class="icon">🤝</div><h3>Negócios</h3><p>Encontre parceiros, clientes e ideias para negócios.</p><a href="#" onclick="filterDemo('Negócios');return false">Explorar →</a></article>
+          <article class="card opportunity"><div class="icon">🧰</div><h3>Trabalhos</h3><p>Ofereça ou encontre serviços na sua região.</p><a href="#servicos">Encontrar profissionais →</a></article>
+          <article class="card opportunity"><div class="icon">🎓</div><h3>Bolsas e cursos</h3><p>Descubra oportunidades para aprender e evoluir.</p><a href="#aprender">Aprender →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="marketplace">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">MARKETPLACE</span><h2>Comprar e vender</h2></div>
+          <button class="btn btn-primary" onclick="openModal('postModal')">Vender um produto</button>
+        </div>
+        <div class="filter-row">
+          <button class="filter active" data-category="Todos">Todos</button>
+          <button class="filter" data-category="Telemóveis">📱 Telemóveis</button>
+          <button class="filter" data-category="Computadores">💻 Computadores</button>
+          <button class="filter" data-category="Roupas">👕 Roupas</button>
+          <button class="filter" data-category="Casa">🏠 Casa</button>
+          <button class="filter" data-category="Agricultura">🌱 Agricultura</button>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="container">
+        <span class="eyebrow">PROFISSIONAIS</span>
+        <h2>Encontre quem pode ajudar</h2>
+        <div class="service-grid">
+          <article class="service"><span>⚡</span><div><h3>Eletricistas</h3><p>Profissionais para instalações e reparações.</p></div><button onclick="showToast('Em breve: lista de eletricistas por município.')">Procurar</button></article>
+          <article class="service"><span>🧱</span><div><h3>Pedreiros</h3><p>Construção, obras e remodelações.</p></div><button onclick="showToast('Em breve: lista de pedreiros por município.')">Procurar</button></article>
+          <article class="service"><span>💻</span><div><h3>Técnicos de informática</h3><p>Computadores, redes e suporte.</p></div><button onclick="showToast('Em breve: técnicos perto de você.')">Procurar</button></article>
+          <article class="service"><span>📚</span><div><h3>Explicadores</h3><p>Professores para várias disciplinas.</p></div><button onclick="showToast('Em breve: explicadores por disciplina.')">Procurar</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="aprender">
+      <div class="container">
+        <span class="eyebrow">APRENDER</span>
+        <h2>Aprenda algo novo</h2>
+        <div class="learn-grid">
+          <div class="learn-card"><span>📐</span><h3>Matemática</h3><p>Conteúdos e exercícios.</p></div>
+          <div class="learn-card"><span>🧪</span><h3>Química</h3><p>Aulas e materiais.</p></div>
+          <div class="learn-card"><span>💻</span><h3>Informática</h3><p>Competências digitais.</p></div>
+          <div class="learn-card"><span>🤖</span><h3>Inteligência Artificial</h3><p>Ferramentas e aplicações.</p></div>
+          <div class="learn-card"><span>🇬🇧</span><h3>Inglês</h3><p>Aprenda no seu ritmo.</p></div>
+          <div class="learn-card"><span>💼</span><h3>Empreendedorismo</h3><p>Ideias para negócios.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section community" id="comunidade">
+      <div class="container community-grid">
+        <div>
+          <span class="eyebrow">COMUNIDADE</span>
+          <h2>Não procure sozinho.</h2>
+          <p>Participe de conversas, faça perguntas, encontre parceiros e compartilhe oportunidades com outras pessoas.</p>
+          <button class="btn btn-primary" onclick="openModal('signupModal')">Entrar na comunidade</button>
+        </div>
+        <div class="post-list">
+          <article class="community-post"><strong>👩🏾 Maria · Luanda</strong><p>“Procuro um designer para criar a identidade da minha loja.”</p><small>💬 8 respostas · 👍 14</small></article>
+          <article class="community-post"><strong>👨🏾 Paulo · Benguela</strong><p>“Tenho serviços de reparação de computadores. Como posso divulgar?”</p><small>💬 5 respostas · 👍 21</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container cta-box">
+        <div><span class="eyebrow">COMECE HOJE</span><h2>Publique gratuitamente e faça parte da comunidade.</h2><p>O KONECTA começa pequeno, mas foi pensado para crescer com os seus utilizadores.</p></div>
+        <button class="btn btn-light" onclick="openModal('signupModal')">Criar minha conta</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="brand light" href="#inicio"><span>K</span>ONECTA <small>ANGOLA</small></a><p>Onde Angola encontra oportunidades.</p></div>
+      <div><h4>Explorar</h4><a href="#oportunidades">Oportunidades</a><a href="#marketplace">Marketplace</a><a href="#servicos">Serviços</a></div>
+      <div><h4>Aprender</h4><a href="#aprender">Cursos</a><a href="#comunidade">Comunidade</a></div>
+      <div><h4>Conta</h4><a href="#" onclick="openModal('loginModal');return false">Entrar</a><a href="#" onclick="openModal('signupModal');return false">Criar conta</a></div>
+    </div>
+    <div class="copyright">© 2026 KONECTA Angola — Protótipo inicial.</div>
+  </footer>
+
+  <div class="modal" id="loginModal"><div class="modal-box"><button class="close" onclick="closeModal('loginModal')">×</button><h2>Entrar</h2><p class="muted">Protótipo: os dados ainda não são enviados para um servidor.</p><form onsubmit="demoLogin(event)"><input required type="email" placeholder="Seu email"><input required type="password" placeholder="Sua palavra-passe"><button class="btn btn-primary full">Entrar</button></form></div></div>
+
+  <div class="modal" id="signupModal"><div class="modal-box"><button class="close" onclick="closeModal('signupModal')">×</button><h2>Criar conta</h2><p class="muted">Comece gratuitamente.</p><form onsubmit="demoSignup(event)"><input required placeholder="Nome completo"><input required type="email" placeholder="Email"><input required type="tel" placeholder="Telefone"><select required><option value="">Escolha sua província</option><option>Luanda</option><option>Benguela</option><option>Huíla</option><option>Huambo</option><option>Outra</option></select><input required type="password" minlength="6" placeholder="Palavra-passe"><button class="btn btn-primary full">Criar conta</button></form></div></div>
+
+  <div class="modal" id="postModal"><div class="modal-box"><button class="close" onclick="closeModal('postModal')">×</button><h2>Publicar anúncio</h2><p class="muted">Nesta primeira versão, a publicação é uma demonstração local.</p><form onsubmit="demoPost(event)"><select required><option value="">Tipo de publicação</option><option>Produto</option><option>Emprego</option><option>Serviço</option><option>Oportunidade</option></select><input required placeholder="Título"><input required placeholder="Preço (se aplicável)"><select required><option value="">Província</option><option>Luanda</option><option>Benguela</option><option>Huíla</option><option>Huambo</option><option>Outra</option></select><textarea required placeholder="Descreva a publicação"></textarea><button class="btn btn-primary full">Publicar</button></form></div></div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
